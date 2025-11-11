@@ -1,0 +1,28 @@
+﻿@model IEnumerable<HW4_MVC_EF.Models.Director>
+
+@{
+    ViewData["Title"] = "All Directors";
+}
+
+<h2>All Directors</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Director_Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.DirectorName</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-primary"
+                       asp-action="Info" asp-route-id="@d.DirectorId">Info</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

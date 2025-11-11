@@ -1,0 +1,32 @@
+﻿@model HW4_MVC_EF.Models.DirectorInfoViewModel
+
+@{
+    ViewData["Title"] = "Info";
+}
+
+<h2>Info</h2>
+<h4>Director: @Model.Director.DirectorName</h4>
+
+<hr />
+
+@if (Model.Movies != null && Model.Movies.Count > 0)
+{
+    <p>Movies directed include:</p>
+    <ul>
+        @foreach (var movie in Model.Movies)
+        {
+            <li>
+                <a href="@movie.MovieImdbLink" target="_blank">
+                    @movie.MovieTitle
+                </a>, that came out in @movie.TitleYear
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p><i>No movies found for this director.</i></p>
+}
+
+<br />
+<a asp-action="Index" class="btn btn-secondary">← Previous</a>

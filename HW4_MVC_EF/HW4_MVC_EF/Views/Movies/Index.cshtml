@@ -1,0 +1,39 @@
+﻿@model IEnumerable<HW4_MVC_EF.Models.Movie>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>All Movies</h2>
+
+<table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Color</th>
+            <th>num_critic_for_reviews</th>
+            <th>duration</th>
+            <th>director_facebook_likes</th>
+            <th>actor_3_facebook_likes</th>
+            <th>actor_2_name</th>
+            <th>actor_1_facebook_likes</th>
+            <th>gross</th>
+            <th>genres</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Color</td>
+                <td>@m.NumCriticForReviews</td>
+                <td>@m.Duration</td>
+                <td>@m.DirectorFacebookLikes</td>
+                <td>@m.Actor3FacebookLikes</td>
+                <td>@m.Actor2Name</td>
+                <td>@m.Actor1FacebookLikes</td>
+                <td>@m.Gross</td>
+                <td>@m.Genres</td>
+            </tr>
+        }
+    </tbody>
+</table>
